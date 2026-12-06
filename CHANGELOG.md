@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-# 5.1.1 - 2026-11-24 (current)
+# 5.1.2 - 2026-12-06 (current)
+
+### Security
+- Updated the development dependency `glob` from 14.0.4 to 14.0.7, which fixes [GHSA-qxr8-q827-836c](https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c). `glob` is only used by the test runner, so the published package is the same as 5.1.1.
+- Updated the development dependencies `minimatch` from 11.0.5 to 11.0.10 and `tar` from 7.5.22 to 7.5.24 with `npm audit fix`. `npm audit` still reports `tar`: the remaining advisories are fixed in `tar` 8, which `node-gyp` 13.1.0 does not work with.
+
+# 5.1.1 - 2026-11-24
 
 ### Fixed
 - Node.js crashing with a segmentation fault when an image is destroyed while it is still being saved with `gd.Image#png()`, `gd.Image#file()` or one of the other methods that write a file (#145).
