@@ -102,9 +102,14 @@ jobs:
 
       - name: Install system dependencies (macOS)
         run: |
-          brew install pkg-config gd
-          # Install optional dependencies for full feature set
-          brew install libheif libavif libtiff webp fontconfig freetype
+          formulae="pkg-config gd libheif libavif libtiff webp fontconfig freetype"
+          if ! brew install $formulae; then
+            unlinked=$(brew info --json=v2 --installed | jq -r '.formulae[] | select((.name | startswith("python@")) and (.keg_only | not) and .linked_keg == null) | .name')
+            for formula in $unlinked; do
+              brew link --overwrite "$formula"
+            done
+            brew install $formulae
+          fi
 
       - name: Cache npm dependencies
         uses: actions/cache@v3
